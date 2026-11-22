@@ -60,7 +60,7 @@ Die einzelne Instanz (Seed 35) weicht von den Sweep-Mitteln ab (z. B. Standardfa
 - **A\*s Vorsprung wächst nicht mit der Instanzgröße** (1.38x bei Größe 6, 1.39x bei 22), GBFS' schon (2.8x bis 8.5x) - der Vorsprung wächst mit der Größe nur, wenn man auf die Optimalitätsgarantie verzichtet.
 - **Die Messungen sprechen dafür, dass die Heuristik-Qualität die Suche begrenzt, nicht der Algorithmus**: h(Start) liegt bei 0.81 (offenes Feld) bis 0.61 (40 % Hindernisse) des wahren Wegs. Kontrolliert variiert wird die Heuristik nicht, getestet sind nur die Sonderfälle h ≡ 0 und h = h* (eine Instanz). Untergrenze (im Test, eine Instanz): mit dem EXAKTEN Restweg als h expandiert A\* nur die Knoten des optimalen Pfads - dazwischen liegt der ganze Spielraum besserer Heuristiken, die hier nicht gebaut werden.
 - **Anders als bei GBFS sinkt A\*s Vorsprung nicht monoton mit den Hindernissen**: flach bis 30 %, Einbruch bei 40 % (dort ist die Heuristik am lockersten).
-- **Speicher ist unbegrenzt**: A\* hält die gesamte Grenzmenge - auf riesigen Graphen das eigentliche Problem (das Thema des nächsten Kindes dieses Zweigs, IDA\*).
+- **Speicher ist unbegrenzt**: A\* hält die gesamte Open List - auf riesigen Graphen das eigentliche Problem (das Thema des nächsten Kindes dieses Zweigs, IDA\*).
 - **Synthetische Instanzen:** ein Raster mit Jitter, Vierer-Nachbarschaft (keine Diagonalen), keine Zeitfenster, keine gerichteten Kanten.
 
 ## Verifikation

@@ -4,7 +4,7 @@ Sebastian Hanisch - Operations Research und Machine Learning
 Zweites Stück der Heuristische-Baumsuche-Linie der "Konzepte"-Reihe, direkte Antwort auf die Schwäche der Wurzel
 (greedy-best-first-demo): Greedy Best-First Search ignoriert den bisherigen Pfadwert g(n) und findet deshalb nicht
 garantiert den kürzesten Pfad. A* wählt stattdessen nach f(n) = g(n) + h(n) und ist mit einer zulässigen Heuristik
-beweisbar optimal. Bekommt man damit BEIDES - Optimalität und den Effizienzvorsprung der Greedy-Suche? Muss
+beweisbar optimal. Bekommt man damit BEIDES - Optimalität und den Effizienzvorsprung von GBFS? Muss
 gemessen werden, nicht angenommen.
 
 Lauffähig mit: streamlit run app.py
@@ -65,7 +65,7 @@ st.markdown(
 
 **A\\*** wählt nach **f(n) = g(n) + h(n)**: mit einer zulässigen Heuristik (h überschätzt den Restweg nie) ist der
 gefundene Pfad beweisbar der kürzeste. Bekommt man damit wirklich **beides** - die Optimalität von
-Uniform-Cost-Search UND den Effizienzvorsprung der Greedy-Suche? Oder kostet die Garantie den Vorsprung fast
+Uniform-Cost-Search UND den Effizienzvorsprung von GBFS? Oder kostet die Garantie den Vorsprung fast
 vollständig?
 """
 )
@@ -227,7 +227,7 @@ st.markdown(
 |---|---|---|
 | **A\\* behält den Großteil von GBFS' Effizienzvorsprung** | Gemessen NICHT: im Mittel nur 32 % (1.38x ggü. UCS, GBFS 4.99x). Der Vorsprung wächst zudem nicht mit der Rastergröße (1.38x bei 6, 1.39x bei 22, GBFS 2.8x bis 8.5x). | (kein Nachfolger nötig - eine echte, gemessene Eigenschaft, keine Lücke) |
 | **Die geradlinige Heuristik ist eng genug** | Auf diesen Vierer-Rastern liegt h(Start) nur bei 0.81 (offen) bis 0.61 (40 % Hindernisse) des wahren Wegs - A* muss ein breites Gebiet erkunden. Mit dem exakten Restweg als h expandierte A\\* im Test (eine Instanz) nur die Knoten des optimalen Pfads. | bessere Heuristiken (hier nicht gebaut) |
-| **Speicher ist unbegrenzt** | A* hält die gesamte Grenzmenge im Speicher - auf riesigen Graphen das eigentliche Problem. | **Iterative Deepening A\\*** (IDA\\*) |
+| **Speicher ist unbegrenzt** | A* hält die gesamte Open List im Speicher - auf riesigen Graphen das eigentliche Problem. | **Iterative Deepening A\\*** (IDA\\*) |
 | **Eine Heuristik ist verfügbar** | Ohne brauchbare Heuristik (h ≡ 0) reduziert sich A\\* exakt auf UCS - im Test nachgewiesen. | **Monte Carlo Tree Search** (bewertet ohne Heuristik) |
 | **Synthetische Instanzen:** ein Raster mit Jitter, Vierer-Nachbarschaft, keine Zeitfenster, keine gerichteten Kanten. | | |
 """
