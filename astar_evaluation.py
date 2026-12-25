@@ -122,7 +122,7 @@ def sweep(param, base=Settings(), values=None):
 
 
 def astar_worse_than_ucs_share(base=Settings(), seeds=C.SWEEP_SEEDS):
-    """Anzahl Instanzen, in denen A* MEHR Knoten expandiert als UCS - für eine zulässige Heuristik nicht zu
+    """Anzahl Instanzen, in denen A* MEHR Knoten expandiert als UCS - für eine konsistente Heuristik nicht zu
     erwarten, hier gemessen statt vorausgesetzt. Gibt (Anzahl schlechter, Gesamtzahl) zurück."""
     rows = [analyse(replace(base, seed=seed)) for seed in seeds]
     worse = sum(1 for r in rows if r.astar.expansions > r.ucs.expansions)

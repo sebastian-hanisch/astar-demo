@@ -5,7 +5,8 @@ relax)` mit Prioritätswarteschlange und `visited`-Menge (keine Wiedereröffnung
 aufgelaufenen Pfadwert vollständig, `relax=False`), `uniform_cost_search` verwendet `priority = g(n)` (Dijkstra,
 `relax=True`), NEU `a_star` verwendet `priority = g(n) + h(n)` (`relax=True`) - kombiniert die Optimalität von
 `uniform_cost_search` mit der Richtungsinformation von `greedy_best_first`. Die Heuristik ist auf den Instanzen
-dieser Linie nachweislich zulässig (siehe tests/test_algorithm.py), A* erbt damit die Optimalitätsgarantie.
+dieser Linie zulässig und konsistent (siehe tests/test_algorithm.py); erst die Konsistenz sichert die Optimalität, weil
+der Suchkern expandierte Knoten nicht wieder öffnet.
 
 Determinismus: fester Tie-Break bei gleicher Priorität über einen monoton steigenden Einfüge-Zähler (klassisches
 `heapq`-Muster) - derselbe Lauf liefert immer dasselbe Ergebnis."""

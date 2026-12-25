@@ -106,6 +106,17 @@ def test_heuristic_is_admissible_on_generated_instances(seed):
         assert h[node] <= true_dist + EPS
 
 
+@pytest.mark.parametrize("instance", [S.trap_instance()] + [S.grid_instance(side=8, obstacle_pct=20, seed=seed) for seed in range(10)])
+def test_heuristic_is_consistent_on_every_edge(instance):
+    """Ohne Wiedereröffnung reicht Zulässigkeit nicht: h(n) <= c(n, m) + h(m) für jede Kante, h(Ziel) = 0."""
+    graph = instance.graph
+    h = A.heuristic(graph.xy, instance.goal)
+    assert h[instance.goal] == 0
+    for n in range(graph.n):
+        for m, c in zip(graph.neighbors[n], graph.weights[n]):
+            assert h[n] <= c + h[m] + EPS
+
+
 def test_a_star_is_deterministic():
     inst = S.grid_instance(side=12, obstacle_pct=25, seed=3)
     r1 = A.a_star(inst.graph, inst.start, inst.goal)

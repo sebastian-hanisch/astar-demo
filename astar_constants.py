@@ -32,7 +32,7 @@ OBSTACLE_SWEEP = (0, 10, 20, 30, 40)
 #   würde A* nur die Knoten des optimalen Pfads expandieren (tests/test_algorithm.py) - A* ist hier vermutlich durch
 #   die Heuristik-Qualität begrenzt, nicht durch den Algorithmus.
 # EFFIZIENZ-FRAGE (A* nie schlechter als UCS?): in allen getesteten Instanzen expandiert A* höchstens so viele Knoten
-#   wie UCS (60 Zufallsinstanzen im Test plus alle Sweep-Instanzen) - für eine zulässige Heuristik erwartet, hier
+#   wie UCS (60 Zufallsinstanzen im Test plus alle Sweep-Instanzen) - für eine konsistente Heuristik erwartet, hier
 #   aber gemessen.
 # HANDGEBAUTE HEURISTIK-FALLE: GBFS 7.47 % zu lang (6 Expansionen), A* und UCS beide optimal (7 bzw. 8 Expansionen) -
 #   das konkrete Gegenbeispiel aus der Wurzel, an dem g(n) sichtbar den Unterschied macht.

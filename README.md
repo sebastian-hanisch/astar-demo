@@ -2,7 +2,7 @@
 
 **[→ Demo live ausprobieren](https://sebastianhanisch-astar-demo.streamlit.app/)**
 
-Zweites Stück der **Heuristische-Baumsuche-Linie** der "Konzepte"-Reihe für die Website "Sebastian Hanisch – Operations Research und Machine Learning" - die direkte Antwort auf die Schwäche der Wurzel [greedy-best-first-demo](../greedy-best-first-demo): **Greedy Best-First Search (GBFS)** wählt den nächsten Knoten nur nach der Heuristik h(n) und ignoriert den bisherigen Pfadwert g(n) - schnell, aber nicht optimal. **A\*** (Hart, Nilsson & Raphael 1968) wählt nach **f(n) = g(n) + h(n)** und ist mit einer zulässigen Heuristik beweisbar optimal.
+Zweites Stück der **Heuristische-Baumsuche-Linie** der "Konzepte"-Reihe für die Website "Sebastian Hanisch – Operations Research und Machine Learning" - die direkte Antwort auf die Schwäche der Wurzel [greedy-best-first-demo](../greedy-best-first-demo): **Greedy Best-First Search (GBFS)** wählt den nächsten Knoten nur nach der Heuristik h(n) und ignoriert den bisherigen Pfadwert g(n) - schnell, aber nicht optimal. **A\*** (Hart, Nilsson & Raphael 1968) wählt nach **f(n) = g(n) + h(n)** und ist mit einer konsistenten (und damit zulässigen) Heuristik beweisbar optimal, auch ohne schon expandierte Knoten wieder zu öffnen. Der Suchkern hier öffnet sie nicht wieder; mit einer nur zulässigen Heuristik wäre die Optimalität damit nicht gesichert.
 
 **Einordnung in die Linie:** derselbe Graph, dieselbe Instanz, derselbe Suchkern wie in der Wurzel (`_search`, dort schon korrektheitsgeprüft) - A\* ist dort nur eine **dritte Prioritätsformel**. Verglichen werden drei Suchen: GBFS (schnell, nicht optimal), A\* (die Behauptung: beides) und Uniform-Cost-Search (UCS, optimal, ohne Richtungsinformation - die Referenz).
 
@@ -31,7 +31,7 @@ Ergebnis in Kürze: **A\* ist ausnahmslos optimal** (Lücke 0.0 % in jedem gemes
 1. **A\* in Aktion** (Schritt-Slider): **Instanz** → **Suche in Aktion** (eine der drei Suchen wählbar, Regler über die Expansionsreihenfolge - GBFS läuft schmal aufs Ziel zu, A\* erkundet eine Ellipse um die Luftlinie, UCS einen Kreis um den Start) → **Ergebnis** (alle drei Pfade überlagert).
 2. **Was die Suchen gefunden haben:** Lücke, Effizienz von A\* und GBFS, behaltener Vorsprung, Heuristik-Enge.
 3. **📐 Sweeps** über Hindernisdichte und Rastergröße, wählbare Kennzahl (Effizienzverhältnis beider Suchen / behaltener Anteil / Heuristik-Enge), 5 feste Instanzen ab Seed 100000.
-4. **🔬 Experiment:** "Expandiert A\* je MEHR Knoten als UCS?" - für eine zulässige Heuristik nicht zu erwarten, hier trotzdem direkt geprüft.
+4. **🔬 Experiment:** "Expandiert A\* je MEHR Knoten als UCS?" - für eine konsistente Heuristik nicht zu erwarten, hier trotzdem direkt geprüft.
 5. **🚧 Grenzen:** Tabelle "Annahme – was passiert – wer setzt an".
 
 Regler: Instanz (Raster / handgebaute Heuristik-Falle), Rastergröße (5–25), Hindernisdichte (0–40 %), Seed der Instanz (+ 🎲). A\* bringt **keine eigenen Regler** mit (wie jedes "Optimalitätsgarantie"-Stück bewusst schlicht), **kein Bewertungsbudget** und **keinen Ketten-Seed** (vollständig deterministisch).
@@ -69,7 +69,7 @@ Die einzelne Instanz (Seed 35) weicht von den Sweep-Mitteln ab (z. B. Standardfa
 - **A\* löst die handgebaute Falle**, an der GBFS scheitert - der direkte Beweis, dass g(n) im Suchkern etwas bewirkt.
 - **A\* expandiert nie mehr Knoten als UCS** (60 Zufallsinstanzen).
 - **Zwei Sonderfälle direkt nachgewiesen**: mit h ≡ 0 reproduziert A\* die Expansionsreihenfolge von UCS exakt; mit dem exakten Restweg als h expandiert er nur die Knoten des optimalen Pfads.
-- **Die Heuristik ist auf den Instanzen dieser Linie tatsächlich zulässig** - gegen UCS-Distanzen von jedem Knoten zum Ziel geprüft (A\*s Optimalität hängt genau daran).
+- **Die Heuristik ist auf den Instanzen dieser Linie zulässig und konsistent** - zulässig gegen UCS-Distanzen von jedem Knoten zum Ziel, konsistent an jeder Kante geprüft (auch an der Falle). A\*s Optimalität ohne Wiedereröffnung hängt an der Konsistenz.
 - **Die Kopie ist treu**: die GBFS-Zahlen stimmen bytegenau mit der Wurzel überein (als Test hinterlegt).
 - **Alle Zahlen der App-Texte sind als Tests hinterlegt**, über dieselben Auswertungsfunktionen wie die App selbst (`ev.run_config`/`ev.sweep`), NIE über ein Ad-hoc-Skript - auch die Heuristik-Enge, die als Erklärung dient, ist eine echte Auswertungsfunktion und wird per Test belegt; AppTest-Rauchtests (Voreinstellung, jedes Preset, jeder Schritt, beide Instanz-Typen, jede der drei beobachtbaren Suchen, Instanzwechsel im Schritt 2, ausgeblendete Regler bei der Falle, Extremwerte, Permalink-Grenzen, Sweeps/Experiment auf Abruf, Footer).
 

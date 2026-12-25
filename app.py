@@ -3,8 +3,8 @@ Sebastian Hanisch - Operations Research und Machine Learning
 
 Zweites Stück der Heuristische-Baumsuche-Linie der "Konzepte"-Reihe, direkte Antwort auf die Schwäche der Wurzel
 (greedy-best-first-demo): Greedy Best-First Search ignoriert den bisherigen Pfadwert g(n) und findet deshalb nicht
-garantiert den kürzesten Pfad. A* wählt stattdessen nach f(n) = g(n) + h(n) und ist mit einer zulässigen Heuristik
-beweisbar optimal. Bekommt man damit BEIDES - Optimalität und den Effizienzvorsprung von GBFS? Muss
+garantiert den kürzesten Pfad. A* wählt stattdessen nach f(n) = g(n) + h(n) und ist mit einer konsistenten (und damit
+zulässigen) Heuristik beweisbar optimal, auch ohne schon expandierte Knoten wieder zu öffnen. Bekommt man damit BEIDES - Optimalität und den Effizienzvorsprung von GBFS? Muss
 gemessen werden, nicht angenommen.
 
 Lauffähig mit: streamlit run app.py
@@ -63,8 +63,8 @@ st.markdown(
 (`greedy-best-first-demo`): Greedy Best-First Search (GBFS) wählt den nächsten Knoten nur nach der Heuristik
 **h(n)** und ignoriert den bisherigen Pfadwert **g(n)** - schnell, aber nicht optimal.
 
-**A\\*** wählt nach **f(n) = g(n) + h(n)**: mit einer zulässigen Heuristik (h überschätzt den Restweg nie) ist der
-gefundene Pfad beweisbar der kürzeste. Bekommt man damit wirklich **beides** - die Optimalität von
+**A\\*** wählt nach **f(n) = g(n) + h(n)**: mit einer konsistenten Heuristik (h überschätzt den Restweg nie, und von
+einem Knoten zum Nachbarn sinkt h höchstens um die Länge der Kante) ist der gefundene Pfad beweisbar der kürzeste. Bekommt man damit wirklich **beides** - die Optimalität von
 Uniform-Cost-Search UND den Effizienzvorsprung von GBFS? Oder kostet die Garantie den Vorsprung fast
 vollständig?
 """
@@ -76,7 +76,7 @@ with st.expander("💬 In einfachen Worten"):
         """
 Stellen Sie sich einen Lieferwagen vor, der in einem Viertel mit gesperrten Straßen den kürzesten Weg zu einem Kunden sucht. An jeder Stelle muss die Suche entscheiden, welche Kreuzung sie als Nächstes ansieht. Wählt sie nur nach der geschätzten Luftlinie zum Ziel, ist sie schnell, kann aber in Sackgassen laufen und einen Umweg liefern. Wählt sie nur nach dem bisherigen Weg, findet sie die kürzeste Strecke, sieht sich aber in alle Richtungen um.
 
-Das Verfahren A* addiert beides: bisheriger Weg plus geschätzte Luftlinie. Solange die Schätzung nie größer ist als der wahre Rest, ist der gefundene Weg der kürzeste. Die Demo vergleicht die drei Regeln auf demselben Netz und zeigt, wie viel vom Tempo der reinen Zielsuche A* behält.
+Das Verfahren A* addiert beides: bisheriger Weg plus geschätzte Luftlinie. Ist die Schätzung nie größer als der wahre Rest und sinkt sie von einer Kreuzung zur nächsten höchstens um die Länge des Straßenstücks dazwischen (die Luftlinie erfüllt beides), so ist der gefundene Weg der kürzeste. Die Demo vergleicht die drei Regeln auf demselben Netz und zeigt, wie viel vom Tempo der reinen Zielsuche A* behält.
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/a-stern-erklaert.html)
         """
@@ -97,8 +97,9 @@ with st.expander("So funktioniert A*", expanded=True):
    habe ich bisher gezahlt?"). **A\\*:** Priorität = g(n) + h(n) - beides zusammen.
 3. Findet A* einen billigeren Weg zu einem noch nicht expandierten Knoten, bekommt der Knoten den besseren
    Elternknoten (wie bei UCS, nötig für die Optimalität) - GBFS behält dagegen immer den ersten.
-4. Da h(n) der geradlinige Abstand ist und Kantengewichte echte Abstände sind, ist h automatisch zulässig - A\\*
-   erbt daraus die Optimalitätsgarantie, ohne dass sie hier neu bewiesen werden müsste (im Test geprüft).
+4. Da h(n) der geradlinige Abstand ist und Kantengewichte echte Abstände sind, ist h zulässig und konsistent
+   (Dreiecksungleichung, im Test geprüft). Deshalb genügt es, jeden Knoten höchstens einmal zu expandieren: Der
+   gefundene Weg ist der kürzeste. Mit einer nur zulässigen Heuristik müsste A\\* expandierte Knoten wieder öffnen.
         """
     )
 
@@ -206,7 +207,7 @@ if network == "grid":
     st.markdown("---")
 
     st.subheader("🔬 Expandiert A* je MEHR Knoten als UCS?")
-    st.caption("Für eine zulässige Heuristik nicht zu erwarten - hier trotzdem direkt geprüft, über die 5 festen Sweep-Instanzen bei der aktuellen Hindernisdichte.")
+    st.caption("Für eine konsistente Heuristik nicht zu erwarten - hier trotzdem direkt geprüft, über die 5 festen Sweep-Instanzen bei der aktuellen Hindernisdichte.")
     if st.button("Prüfen", key="worse_start"):
         st.session_state["worse_on"] = True
     if st.session_state.get("worse_on"):
@@ -258,12 +259,14 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Heuristik.** $h(n) = \lVert xy_n - xy_{\text{Ziel}} \rVert_2$ - zulässig, da Kantengewichte echte euklidische
-Abstände sind (Dreiecksungleichung).
+**Heuristik.** $h(n) = \lVert xy_n - xy_{\text{Ziel}} \rVert_2$ - zulässig und konsistent, da Kantengewichte echte
+euklidische Abstände sind (Dreiecksungleichung).
 
 **Prioritäten.** GBFS: $f(n) = h(n)$. UCS: $f(n) = g(n)$. **A\*:** $f(n) = g(n) + h(n)$.
 
-**Optimalität.** Ist $h$ zulässig ($h(n) \le h^*(n)$, dem wahren Restweg), so findet A* einen kürzesten Pfad.
+**Optimalität.** Ist $h$ konsistent ($h(n) \le c(n,m) + h(m)$ für jede Kante $(n,m)$ mit Länge $c(n,m)$, und $h(\text{Ziel}) = 0$),
+so findet A* einen kürzesten Pfad, auch ohne schon expandierte Knoten wieder zu öffnen (so rechnet der Suchkern hier). Mit nur
+zulässiger $h$ ($h(n) \le h^*(n)$, dem wahren Restweg) gilt das erst mit Wiedereröffnung.
 Sonderfälle, im Test nachgewiesen: $h \equiv 0$ ergibt exakt UCS; $h = h^*$ ergibt (auf der Testinstanz) eine Suche, die nur die
 Knoten des optimalen Pfads expandiert.
 
